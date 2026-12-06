@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "node scripts/clean-dist.js && npm run build:client && npm run build:ssr && node scripts/prepare-ssr-dist.js",
     "build:client": "vite build",
-    "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist/server --emptyOutDir",
+    "build:ssr": "vite build --config vite.ssr.config.js --ssr src/entry-server.jsx",
     "start": "node server.js",
     "preview": "node server.js"
   },
@@ -16,6 +16,9 @@
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.18.7"
+  },
+  "engines": {
+    "node": "24.x"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",

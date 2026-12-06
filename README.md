@@ -4,7 +4,7 @@ Conversor de imágenes en el navegador construido con React, Vite y Tailwind CSS
 
 Incluye conversión de formato y compresión local de PNG, JPG y WEBP. La compresión conserva las dimensiones y mantiene el original cuando la nueva codificación no reduce el tamaño. PNG se vuelve a codificar sin pérdida de píxeles; JPG y WEBP se codifican con calidad alta, pero la recomprensión de estos formatos puede tener una pérdida visual mínima.
 
-La interfaz está disponible en español e inglés; la preferencia se recuerda en el almacenamiento local del navegador. También incluye términos de uso, privacidad, cookies y una página 404. Revisa las políticas según la configuración real del alojamiento; podrían conservar datos técnicos como la IP. Para el despliegue, configura el alojamiento para servir la SPA desde `index.html` en las rutas de la aplicación.
+La interfaz está disponible en español e inglés, con rutas indexables por idioma; la preferencia se recuerda en el navegador. También incluye términos de uso, privacidad, cookies y una página 404. Revisa las políticas según la configuración real del alojamiento, que podría conservar datos técnicos como la IP.
 
 **Nombre provisional:** “PictoFlow” se eligió tras una búsqueda web preliminar, no tras una búsqueda formal de marcas. Antes de registrar el nombre o publicar comercialmente, comprueba marcas similares, dominios y derechos en los países y clases pertinentes.
 
@@ -21,6 +21,10 @@ Para generar y probar la versión de producción:
 npm run build
 npm run preview
 ```
+
+`npm run dev`, `npm run build` y `npm run preview` usan SSR. Para producción, el servidor SSR sirve las páginas y los archivos estáticos. Configura `SITE_URL` con el origen canónico real al desplegar para que canonical, sitemap y robots apunten al dominio público correcto.
+
+Las versiones en inglés tienen rutas indexables propias: `/en`, `/en/compress`, `/en/terms`, `/en/privacy` y `/en/cookies`.
 
 ## Estructura
 

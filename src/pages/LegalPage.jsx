@@ -218,12 +218,13 @@ const pages = {
 export default function LegalPage({ type }) {
   const { language } = useTranslation();
   const content = (pages[language] || pages.es)[type];
+  const homePath = language === "en" ? "/en" : "/";
 
   return (
     <SiteLayout>
       <article className="mx-auto max-w-3xl rounded-xl border border-line bg-panel px-5 py-7 sm:px-8 sm:py-9">
         <Link
-          to="/"
+          to={homePath}
           className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
         >
           <span aria-hidden="true">←</span> {content.back}

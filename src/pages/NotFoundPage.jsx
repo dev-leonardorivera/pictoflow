@@ -3,7 +3,7 @@ import SiteLayout from "../components/templates/SiteLayout.jsx";
 import { useTranslation } from "../i18n/LanguageContext.jsx";
 
 export default function NotFoundPage() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
 
   return (
     <SiteLayout>
@@ -15,7 +15,7 @@ export default function NotFoundPage() {
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-foreground">{t("notFound.title")}</h1>
         <p className="mt-3 max-w-md leading-7 text-muted">{t("notFound.description")}</p>
         <Link
-          to="/"
+          to={language === "en" ? "/en" : "/"}
           className="mt-7 inline-flex rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-[#0B0D10] transition-colors hover:bg-accent-hover"
         >
           {t("notFound.home")}

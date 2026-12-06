@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import ConverterPanel from "../components/organisms/ConverterPanel.jsx";
 import CompressionPanel from "../components/organisms/CompressionPanel.jsx";
 import SiteLayout from "../components/templates/SiteLayout.jsx";
@@ -7,13 +8,27 @@ import { useImageConverter } from "../hooks/useImageConverter.js";
 import { useImageCompressor } from "../hooks/useImageCompressor.js";
 import { useTranslation } from "../i18n/LanguageContext.jsx";
 
-export default function ConverterPage() {
+export default function ConverterPage({ initialTab = "convert" }) {
   const converter = useImageConverter();
   const compressor = useImageCompressor();
   const [toast, setToast] = useState("");
-  const [activeTab, setActiveTab] = useState("convert");
+  const [activeTab, setActiveTab] = useState(initialTab);
   const toastTimer = useRef(null);
   const { t } = useTranslation();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const pathIsCompression =
+      location.pathname === "/comprimir" || location.pathname === "/en/compress";
+    setActiveTab(pathIsCompression ? "compress" : "convert");
+  }, [location.pathname]);
+
+  function changeTool(tab) {
+    setActiveTab(tab);
+    const english = location.pathname === "/en" || location.pathname.startsWith("/en/");
+    navigate(tab === "compress" ? (english ? "/en/compress" : "/comprimir") : english ? "/en" : "/");
+  }
 
   function notify(message) {
     setToast(message);
@@ -36,7 +51,7 @@ export default function ConverterPage() {
         </p>
       </section>
 
-      <ToolTabs activeTab={activeTab} onChange={setActiveTab} />
+      <ToolTabs activeTab={activeTab} onChange={changeTool} />
       {activeTab === "convert" ? (
         <ConverterPanel converter={converter} onFiles={converter.addFiles} onNotify={notify} />
       ) : (

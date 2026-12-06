@@ -22,7 +22,7 @@ npm run build
 npm run preview
 ```
 
-`npm run dev`, `npm run build` y `npm run preview` usan SSR. Para producción, el servidor SSR sirve las páginas y los archivos estáticos. Configura `SITE_URL` con el origen canónico real al desplegar para que canonical, sitemap y robots apunten al dominio público correcto.
+`npm run dev`, `npm run build` y `npm run preview` usan SSR. Para Vercel, `vercel.json` conecta las rutas con una función Node SSR y deja los assets estáticos en `dist/client`. Configura `SITE_URL` con el dominio canónico si usas un dominio personalizado.
 
 Las versiones en inglés tienen rutas indexables propias: `/en`, `/en/compress`, `/en/terms`, `/en/privacy` y `/en/cookies`.
 

@@ -6,7 +6,7 @@ import { getRouteInfo, getRobotsTxt, getSeoHead, getSitemapXml } from "./src/seo
 
 const root = process.cwd();
 const clientDirectory = resolve(root, "dist/client");
-const templatePath = resolve(clientDirectory, "index.html");
+const templatePath = resolve(root, "dist/client-template.html");
 const serverEntry = resolve(root, "dist/server/entry-server.js");
 const contentTypes = {
   ".css": "text/css; charset=utf-8",

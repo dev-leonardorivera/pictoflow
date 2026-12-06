@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:client && npm run build:ssr",
+    "build": "node scripts/clean-dist.js && npm run build:client && npm run build:ssr && node scripts/prepare-ssr-dist.js",
     "build:client": "vite build",
     "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist/server --emptyOutDir",
     "start": "node server.js",
